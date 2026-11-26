@@ -224,7 +224,7 @@ export function regionsTableRows(query, sortKey, dir) {
 
 export function renderRegions() {
   return `
-  ${pageHead("Regions", "Java holds more than half the country", "Indonesia has ${COUNTRY.provinces} provinces and ${COUNTRY.regenciesCities} regencies and cities. Java — ${JAVA_POPULATION.toFixed(2)} million people, ${JAVA_SHARE.toFixed(1)}% of the nation — dominates, while the smallest province, ${SMALLEST_PROVINCE.name}, holds ${SMALLEST_PROVINCE.population.toFixed(4)} million.")}
+  ${pageHead("Regions", "Java holds more than half the country", `Indonesia has ${COUNTRY.provinces} provinces and ${COUNTRY.regenciesCities} regencies and cities. Java — ${JAVA_POPULATION.toFixed(2)} million people, ${JAVA_SHARE.toFixed(1)}% of the nation — dominates, while the smallest province, ${SMALLEST_PROVINCE.name}, holds ${SMALLEST_PROVINCE.population.toFixed(4)} million.`)}
   <section class="card">
     <h2>Ten largest provinces, mid-2024</h2>
     <p class="card-sub">Population in millions. Shares are computed by this site against the BPS December 2024 national total of ${PROVINCES_DENOMINATOR.toFixed(1)} million. Type to filter the table; click a column heading to sort it.</p>

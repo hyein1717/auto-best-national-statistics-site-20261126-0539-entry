@@ -61,7 +61,10 @@ export function lineChart(series, opts) {
   s += `<polyline points="${points}" fill="none" stroke="${o.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   series.forEach((p, i) => {
     s += `<circle cx="${x(i)}" cy="${y(p.value)}" r="3.5" fill="#ffffff" stroke="${o.color}" stroke-width="2"/>`;
-    s += `<text x="${x(i)}" y="${y(p.value) - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">${esc(p.value.toFixed(o.decimals))}</text>`;
+    // End labels anchor inward so they never collide with the axis ticks.
+    const anchor = i === 0 ? "start" : i === series.length - 1 ? "end" : "middle";
+    const lx = i === 0 ? x(i) + 5 : i === series.length - 1 ? x(i) - 5 : x(i);
+    s += `<text x="${lx.toFixed(1)}" y="${y(p.value) - 10}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#0f172a">${esc(p.value.toFixed(o.decimals))}</text>`;
     if (i % 2 === 0 || i === series.length - 1) {
       s += `<text x="${x(i)}" y="${o.height - 10}" text-anchor="middle" font-size="11" fill="#64748b">${esc(p.year)}</text>`;
     }
